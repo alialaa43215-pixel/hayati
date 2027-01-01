@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<title>حياتي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4f7569">
+<link rel="apple-touch-icon" href="icon-192%20(1).png">
+<meta name="claude:search" content="جدول مهام يومي بالعربي. تضيف المهام بميعادها وتشطبها بخط متحرك، وتنهي اليوم فيتسجل بتاريخه في مربع. Arabic daily planner, to-do checklist and habit log.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbeee6;--card:#fffdfa;--soft-bg:#f5f1ec;--ink:#33413d;--soft:#66736e;--line:#eadfd6;--pen:#b4604c;--go:#4f7569;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#fbeee6;--card:#fffdfa;--soft-bg:#f5f1ec;--ink:#33413d;--soft:#66736e;--line:#eadfd6;--pen:#b4604c;--go:#4f7569;--on:#fff;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#fbeee6;--card:#fffdfa;--soft-bg:#f5f1ec;--ink:#33413d;--soft:#66736e;--line:#eadfd6;--pen:#b4604c;--go:#4f7569;--on:#fff;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+header p{color:#fff!important;font-weight:600}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
+button{transition:transform .15s,background-color .25s}
+button:active{transform:scale(.96)}
+.q{width:100%;margin-top:8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Baloo Bhaijaan 2",Tahoma,sans-serif}
+main{max-width:520px;margin:auto;padding:18px 14px 44px}
+header{background:linear-gradient(135deg,#4f7569,#6f8f7c);color:#fff;border-radius:26px;padding:18px 22px;box-shadow:0 10px 24px rgba(79,117,105,.25)}
+#fill{background:#ffd9b8!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' preserveAspectRatio='xMidYMax slice'%3E%3Ccircle cx='310' cy='560' r='70' fill='%23f6c6a2'/%3E%3Cpath d='M0 620Q100 540 210 615T400 590V800H0Z' fill='%23cfdccb'/%3E%3Cpath d='M0 690Q130 610 250 690T400 670V800H0Z' fill='%23a9c2ad'/%3E%3Cpath d='M0 750Q110 700 220 745T400 735V800H0Z' fill='%238aaa98'/%3E%3C/svg%3E") center bottom/cover,linear-gradient(#fbeee6,#f3f0e4)}
+h1{margin:0;font-size:2.2rem;font-weight:800;line-height:1.3}
+#menu{margin-top:14px;width:100%}
+body.azk header{display:none}
+body.azk main{padding:8px 8px 0}
+body.azk #menu{margin-top:0}
+nav{display:grid;gap:6px;max-height:0;opacity:0;overflow:hidden;visibility:hidden;transform:translateY(-6px);transition:max-height .35s ease,opacity .3s,transform .3s,margin .3s,visibility .35s}
+nav.open{max-height:600px;opacity:1;visibility:visible;transform:none;margin-top:8px}
+nav button[aria-pressed="true"]{background:var(--go);border-color:var(--go);color:var(--on)}
+#foods li{background:var(--card)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+header p{margin:0}
+.bar{height:10px;border-radius:9px;background:rgba(127,127,127,.35);margin:14px 0 4px;overflow:hidden}
+#fill{display:block;height:100%;width:0;background:var(--on);transition:width .45s}
+h2{font-size:1.25rem;margin:32px 0 4px}
+h2+p{background:var(--card);border-radius:10px;padding:4px 10px}
+#log>p,#msg:not(:empty){grid-column:1/-1;background:var(--card);border-radius:10px;padding:4px 10px}
+p{margin:6px 0;color:var(--soft)}
+section{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px}
+ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+li{display:flex;gap:6px;align-items:center;padding:8px 12px;background:var(--soft-bg);border-radius:14px}
+.name{flex:1;min-width:0;overflow-wrap:anywhere}
+.name span{cursor:text;background:linear-gradient(#e8363f,#e8363f) right 58%/0 3px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .45s,color .45s}
+.done .name span{background-size:100% 3px;color:var(--soft)}
+small{display:block;color:var(--soft);font-size:.8rem}
+button,input{font:inherit;color:inherit;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:6px 12px;min-width:0}
+button{cursor:pointer;font-weight:600}
+:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.name span[contenteditable],.gh input{outline:none;-webkit-tap-highlight-color:transparent;border-radius:8px}
+.name span[contenteditable]:focus,.gh input:focus{background-color:rgba(79,117,105,.12);box-shadow:0 0 0 4px rgba(79,117,105,.12)}
+.tick{border-color:var(--go);color:var(--go);border-radius:99px}
+.done .tick{background:var(--go);color:var(--on)}
+.x{border:0;background:transparent;color:var(--soft);padding:4px 8px}
+.gh{display:flex;gap:6px}
+.gh input{flex:1;font-weight:800;font-size:1.2rem;background:transparent;border-color:transparent;padding:2px 6px}
+form{display:flex;gap:8px;flex-wrap:wrap}
+form input:first-child{flex:1 1 140px}
+.main{width:100%;margin-top:18px;padding:13px;background:var(--go);border-color:var(--go);color:var(--on);font-size:1.15rem;border-radius:18px}
+#log{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.day{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--line);border-radius:16px;padding:10px 12px;font-size:.9rem;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.day.full{border-top-color:var(--go)}
+.day b{display:block}
+.del{width:100%;margin-top:8px;background:var(--pen);border-color:var(--pen);color:var(--card)}
+.miss{color:var(--pen)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html,body{overscroll-behavior:none;touch-action:pan-x pan-y}
+textarea,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;width:100%}
+textarea{min-height:90px;margin-top:16px;-webkit-user-select:text;user-select:text}
+#pick button{width:100%;text-align:right;margin-top:6px}
+#total{background:var(--go);color:var(--on);border-radius:16px;padding:12px;font-weight:800;text-align:center}
+nav.open{max-height:218px;overflow-y:auto;overscroll-behavior:contain;grid-auto-rows:46px}
+nav button{min-height:46px}
+#ayat .ay{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;margin-top:8px;font:1.5rem/2.4 "Amiri Quran",serif;cursor:pointer}
+#ayat .on{border-color:var(--go)}
+#ayat .hid{color:transparent;border-bottom:2px dashed var(--soft)}
+.dd{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.dd::after{content:"⌄";color:var(--go);font-weight:800}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(30,50,40,.35);display:flex;align-items:flex-end;opacity:0;transition:opacity .25s}
+.sheet>div{width:100%;max-width:520px;margin:auto auto 0;max-height:65vh;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:26px 26px 0 0;padding:16px 14px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .3s ease}
+.sheet.open{opacity:1}.sheet.open>div{transform:none}
+.sheet button{display:block;width:100%;margin-top:8px;padding:12px;background:var(--card);border-radius:14px}
+.sheet button[aria-selected="true"]{background:var(--go);border-color:var(--go);color:var(--on)}
+input,textarea{accent-color:var(--go);caret-color:var(--go)}
+input:focus,textarea:focus{outline:2px solid var(--go);outline-offset:0}
+#hifz:not(.memo) .mem{display:none}
+#mr[aria-pressed="true"],#mm[aria-pressed="true"]{background:var(--go);color:var(--on)}
+#ayat .ay{-webkit-touch-callout:none;user-select:none}
+#ayat .say{display:block;width:100%;margin-top:8px;font:600 1rem/1.6 "Baloo Bhaijaan 2",sans-serif;background:var(--go);color:var(--on)}
+.mem #ayat{max-height:48vh;overflow-y:auto;overscroll-behavior:contain;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<header><h1>حياتي</h1><p id="date"></p><div class="bar"><i id="fill"></i></div><p id="count" style="color:inherit"></p></header>
+<button id="menu" aria-expanded="false">☰ الأقسام</button>
+<nav><button data-page="plan" aria-pressed="true">🗓️ جدولي</button><button data-page="food" aria-pressed="false">🍗 الأكلات</button><button data-page="shop" aria-pressed="false">🛒 المشتريات</button><button data-page="focus" aria-pressed="false">🍅 تايمر المذاكرة</button><button data-page="quran" aria-pressed="false">📖 ورد القرآن</button><button data-page="hifz" aria-pressed="false">📗 القرآن</button><button data-page="gym" aria-pressed="false"><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-.3em"><rect x="1" y="8" width="3" height="8" rx="1.2"/><rect x="4.6" y="5" width="3.8" height="14" rx="1.5"/><rect x="8.4" y="10.6" width="7.2" height="2.8"/><rect x="15.6" y="5" width="3.8" height="14" rx="1.5"/><rect x="20" y="8" width="3" height="8" rx="1.2"/></svg> سجل الجيم</button><button data-page="les" aria-pressed="false">⏰ مواعيدي</button><button data-page="me" aria-pressed="false">⚖️ احتياجاتي</button><button data-page="week" aria-pressed="false">📊 ملخص الأسبوع</button><button data-page="bak" aria-pressed="false">💾 نسخة احتياطية</button><button data-page="idea" aria-pressed="false">💡 اقتراحات الأكل</button><button data-page="mix" aria-pressed="false">🥤 خلطات بروتين</button><button data-page="azk" aria-pressed="false">📿 الأذكار</button></nav>
+<div id="plan">
+<div id="soon"></div>
+<div id="list"></div>
+<form id="f" style="margin-top:22px">
+<input id="t" placeholder="اسم خانة جديدة" aria-label="اسم خانة جديدة" required>
+<button>ضيف خانة</button>
+</form>
+<section id="eat">
+<h2 style="margin-top:0">🍽️ كلت إيه النهارده؟</h2>
+<div id="total"></div>
+<select id="meal" aria-label="الوجبة" style="margin-top:8px"><option>فطار</option><option>غدا</option><option>عشا</option><option>سناك</option></select>
+<input id="find" type="search" placeholder="🔍 اكتب: رز، فراخ، فول..." aria-label="دور على أكلة" style="width:100%;margin-top:8px">
+<div id="pick"></div>
+<div id="eaten"></div>
+</section>
+<textarea id="note" placeholder="📝 ملاحظات اليوم" aria-label="ملاحظات اليوم"></textarea>
+<button class="main" id="end">انتهى اليوم</button>
+<p id="msg" role="status"></p>
+<h2>الأيام اللي خلصت</h2>
+<p>دوس ضغطة مطولة على أي يوم عشان تمسحه.</p>
+<div id="log"></div>
+</div>
+<div id="food" hidden>
+<h2>البروتين في الأكل</h2>
+<p>الأرقام تقريبية وبتختلف حسب النوع والطهي.</p>
+<input class="q" type="search" data-list="#foods li" placeholder="🔍 دور على أكلة" aria-label="دور على أكلة">
+<ul id="foods"></ul>
+</div>
+<div id="mix" hidden>
+<h2>خلطات بروتين</h2>
+<p>دوس على أي خلطة عشان تشوف طريقتها. الأرقام تقريبية للمرة الواحدة.</p>
+<input class="q" type="search" data-list="#mix details" placeholder="🔍 دور على خلطة أو مكون" aria-label="دور على خلطة">
+<details><summary>🍓 زبادي بالموز واللوز (حوالي 27 جم)</summary><p>200 جم زبادي يوناني، موزة، 30 جم لوز.</p><p>قطع الموز فوق الزبادي ورش اللوز.</p></details>
+<details><summary>☕ شيك القهوة (حوالي 28 جم)</summary><p>كوباية كبيرة لبن (300 مل)، 150 جم زبادي يوناني، 20 جم شوفان، معلقة صغيرة قهوة.</p><p>دوب القهوة في شوية مية، وبعدين اضرب الكل بتلج.</p></details>
+<details><summary>🥪 ساندوتش فراخ (حوالي 39 جم)</summary><p>100 جم صدور فراخ مطبوخة، شريحتين توست أسمر، خس وطماطم، معلقة زبادي.</p><p>قطع الفراخ وقلبها بالزبادي والبهارات وحطها في التوست.</p></details>
+<details><summary>🍲 شوربة عدس تقيلة (حوالي 22 جم)</summary><p>100 جم عدس أصفر ني، بصلة، جزرة، كمون وملح.</p><p>اسلق الكل 25 دقيقة لحد ما يستوي، واضربه بالخلاط.</p></details>
+<details><summary>🥤 شيك موز وزبدة سوداني (حوالي 32 جم)</summary><p>كوباية لبن، 150 جم زبادي يوناني، موزة، معلقة زبدة فول سوداني، 30 جم شوفان.</p><p>اضرب كل حاجة في الخلاط دقيقة واشربه ساقع.</p></details>
+<details><summary>🥛 شيك التمر (حوالي 32 جم)</summary><p>كوباية لبن، 200 جم زبادي يوناني، 3 تمرات، حفنة صغيرة فول سوداني (15 جم).</p><p>شيل النوى وانقع التمر في اللبن 10 دقايق، وبعدين اضرب الكل.</p></details>
+<details><summary>🥣 شوفان بايت (حوالي 31 جم)</summary><p>50 جم شوفان، تلت أرباع كوباية لبن، 150 جم زبادي يوناني، شوية لوز (15 جم).</p><p>قلبهم في برطمان وسيبه في التلاجة طول الليل.</p></details>
+<details><summary>🍳 أومليت بالقريش (حوالي 32 جم)</summary><p>3 بيضات، 100 جم جبنة قريش، طماطم وفلفل.</p><p>شوّح الخضار، صب البيض المضروب، ضيف القريش وسيبه على نار هادية لحد ما يستوي.</p></details>
+<details><summary>🥗 سلطة تونة وحمص (حوالي 35 جم)</summary><p>100 جم تونة مصفاة، 100 جم حمص مسلوق، خيار وطماطم ولمون.</p><p>قطع الخضار وقلب كل حاجة مع اللمون.</p></details>
+<details><summary>🍗 طبق فراخ ورز (حوالي 50 جم)</summary><p>150 جم صدور فراخ (وزنها بعد السوا)، 150 جم رز مطبوخ، سلطة.</p><p>تبّل الفراخ بزبادي وتوم وبهارات، واشويها لحد ما تستوي تمامًا من جوا.</p></details>
+</div>
+<div id="idea" hidden>
+<h2>عندك إيه في البيت؟</h2>
+<p>اختار لحد 8 حاجات.</p>
+<div id="have" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+<div id="ideas"></div>
+</div>
+<div id="bak" hidden>
+<h2>💾 نسخة احتياطية</h2>
+<section>
+<p>دوس انسخ، والزق الكلام في رسالة لنفسك على واتساب. ولما تحب ترجعها، الزقه هنا ودوس رجّع.</p>
+<button class="main" id="copy">انسخ نسخة</button>
+<textarea id="data" dir="ltr" aria-label="النسخة الاحتياطية"></textarea>
+<button class="main" id="restore">رجّع النسخة</button>
+<button class="main" id="wipe" type="button" onclick="document.getElementById('data').value='';document.getElementById('bmsg').textContent='اتمسح المربع.'">🗑️ امسح المربع</button>
+<p id="bmsg" role="status"></p>
+</section>
+</div>
+<div id="week" hidden>
+<h2>📊 آخر 7 أيام</h2>
+<div id="sumbox"></div>
+</div>
+<div id="me" hidden>
+<h2>⚖️ احتياجاتي اليومية</h2>
+<section>
+<p>الوزن (كجم)</p><input id="mw" type="number" inputmode="decimal" style="width:100%">
+<p>الطول (سم)</p><input id="mh" type="number" inputmode="numeric" style="width:100%">
+<p>السن</p><input id="ma" type="number" inputmode="numeric" style="width:100%">
+<p>بتتمرن كام يوم في الأسبوع؟</p><select id="mc"><option value="0">مش بتمرن</option><option value="1">يوم واحد</option><option value="2">يومين</option><option value="3" selected>3 أيام</option><option value="4">4 أيام</option><option value="5">5 أيام</option><option value="6">6 أيام</option><option value="7">كل يوم</option></select>
+<button class="main" id="msave">احفظ واحسب</button>
+<p id="mmsg" role="status"></p>
+</section>
+<div id="need"></div>
+</div>
+<div id="gym" hidden>
+<h2><svg width="1.3em" height="1.3em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-.3em"><rect x="1" y="8" width="3" height="8" rx="1.2"/><rect x="4.6" y="5" width="3.8" height="14" rx="1.5"/><rect x="8.4" y="10.6" width="7.2" height="2.8"/><rect x="15.6" y="5" width="3.8" height="14" rx="1.5"/><rect x="20" y="8" width="3" height="8" rx="1.2"/></svg> سجل الجيم</h2>
+<section style="text-align:center"><p>⏱️ تايمر الراحة</p><h2 id="rt" style="font-size:2.2rem;margin:0">0:00</h2><div style="display:flex;gap:6px"><button data-rest="60" style="flex:1">دقيقة</button><button data-rest="90" style="flex:1">دقيقة ونص</button><button data-rest="120" style="flex:1">دقيقتين</button><button data-rest="0" id="rp" style="flex:1">وقف</button></div><button class="main" id="rr">🔄 من الأول</button></section>
+<form id="gf"><input id="ge" list="gl" placeholder="اسم التمرين" required style="width:100%"><datalist id="gl"></datalist><input id="gw" type="number" step="0.5" min="0" inputmode="decimal" placeholder="الوزن كجم" required><input id="gr" type="number" min="1" inputmode="numeric" placeholder="العدات" required><input id="gs" type="number" min="1" inputmode="numeric" placeholder="المجاميع" required><button>سجل</button></form>
+<div id="glog"></div>
+</div>
+<div id="les" hidden>
+<h2>⏰ مواعيدي</h2>
+<form id="lf"><select id="ld" aria-label="اليوم"><option value="-1">كل يوم</option><option value="-2">تاريخ معين</option><option value="6" selected>السبت</option><option value="0">الأحد</option><option value="1">الاتنين</option><option value="2">التلات</option><option value="3">الأربع</option><option value="4">الخميس</option><option value="5">الجمعة</option></select><input id="ln" placeholder="اكتب اللي عايزه: درس، تمرين، امتحان..." required><input id="ldt" type="date" aria-label="التاريخ (لو اخترت تاريخ معين)"><input id="lh" type="time" aria-label="الميعاد"><button>ضيف</button></form>
+<div id="llist"></div>
+</div>
+<div id="shop" hidden>
+<h2>🛒 المشتريات</h2>
+<form id="sf"><input id="sn" placeholder="عايز تشتري إيه؟" required><button>ضيف</button></form>
+<ul id="slist"></ul>
+</div>
+<div id="focus" hidden>
+<h2>🍅 تايمر المذاكرة</h2>
+<section style="text-align:center"><h2 id="ft" style="font-size:3rem;margin:0">25:00</h2><p id="fm">تركيز 25 دقيقة</p><button class="main" id="f25">ابدأ مذاكرة</button><button class="main" id="f5">راحة 5 دقايق</button><button class="main" id="f0">وقف</button><button class="main" id="fr">🔄 من الأول</button></section>
+</div>
+<div id="quran" hidden>
+<h2>📖 ورد القرآن</h2>
+<form id="qf"><input id="qs" placeholder="السورة" required><input id="qa" type="number" min="1" inputmode="numeric" placeholder="وصلت لآية كام" required><button>سجل</button></form>
+<p id="qlast"></p>
+<ul id="qlist"></ul>
+</div>
+<div id="hifz" hidden>
+<h2>📗 القرآن</h2>
+<div id="due"></div>
+<div style="display:flex;gap:8px"><button id="mr" aria-pressed="true" style="flex:1">📖 قراءة</button><button id="mm" aria-pressed="false" style="flex:1">🧠 حفظ</button></div>
+<select id="hs" aria-label="السورة"></select>
+<p id="hm" role="status"></p>
+<button class="main" id="dl">⬇️ حمّل المصحف كله للقراءة من غير نت</button>
+<section class="mem">
+<p>من آية لآية</p>
+<div style="display:flex;gap:8px"><input id="h1" type="number" min="1" value="1" style="flex:1" aria-label="من آية"><input id="h2" type="number" min="1" value="5" style="flex:1" aria-label="إلى آية"></div>
+<p>تكرار كل آية</p><select id="hr"><option>1</option><option selected>3</option><option>5</option><option>10</option></select>
+<p>الإخفاء</p><select id="hh"><option value="0">النص ظاهر</option><option value="1">أخفي كلمة وكلمة</option><option value="2">أول كلمة بس</option><option value="3">أخفي الكل</option></select>
+<button class="main" id="hp">🔁 تكرار</button><button class="main" id="hc">🔗 ربط تراكمي</button><button class="main" id="hx">⏹ وقف</button><button class="main" id="hok">✓ حفظتهم</button>
+</section>
+<p>اضغط ضغطة مطولة على أي آية، وبعدين دوس الزرار عشان تسمعها بصوت الشيخ مشاري العفاسي.</p>
+<details><summary>❓ معنى العلامات اللي فوق الآيات</summary><p><b style="font-family:'Amiri Quran',serif;font-size:1.5rem">ـۘ</b> <b>(مـ)</b> وقف لازم: لازم تقف.</p><p><b style="font-family:'Amiri Quran',serif;font-size:1.5rem">ـۙ</b> <b>(لا)</b> متقفش هنا.</p><p><b style="font-family:'Amiri Quran',serif;font-size:1.5rem">ـۚ</b> <b>(ج)</b> وقف جائز: تقف أو توصل، الاتنين زي بعض.</p><p><b style="font-family:'Amiri Quran',serif;font-size:1.5rem">ـۖ</b> <b>(صلى)</b> تقدر تقف، بس الوصل أحسن.</p><p><b style="font-family:'Amiri Quran',serif;font-size:1.5rem">ـۗ</b> <b>(قلى)</b> تقدر توصل، بس الوقف أحسن.</p><p><b style="font-family:'Amiri Quran',serif;font-size:1.5rem">ـۛ</b> <b>(∴ ∴)</b> تعانق الوقف: تقف على واحدة من الموضعين بس.</p><p><b style="font-family:'Amiri Quran',serif;font-size:1.5rem">ـۜ</b> <b>(س)</b> سكتة خفيفة من غير ما تاخد نفس.</p><p><b style="font-family:'Amiri Quran',serif;font-size:1.5rem">ـ۩</b> <b>(۩)</b> موضع سجدة تلاوة.</p><p><b style="font-family:'Amiri Quran',serif;font-size:1.5rem">ـ۞</b> <b>(۞)</b> بداية ربع أو حزب.</p></details>
+<div id="ayat"></d
